@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Employee List</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background: #f2f2f2;
+        }
+
+        .container{
+            width: 80%;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h2{
+            text-align: center;
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table, th, td{
+            border: 1px solid gray;
+        }
+
+        th{
+            background: black;
+            color: white;
+        }
+
+        th, td{
+            padding: 10px;
+            text-align: center;
+        }
+
+        img{
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        a{
+            color: blue;
+            text-decoration: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Employee Details</h2>
+
+    <table>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Name</th>
+            <th>Image</th>
+            <th>PDF</th>
+
+        </tr>
+
+        {% for employee in employees %}
+
+        <tr>
+
+            <td>{{ employee.id }}</td>
+
+            <td>{{ employee.name }}</td>
+
+            <td>
+
+                <img src="{{ employee.image.url }}">
+
+            </td>
+
+            <td>
+
+                <a href="{{ employee.pdf_file.url }}"
+                   target="_blank">
+
+                    View PDF
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>
